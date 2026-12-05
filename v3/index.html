@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sarah Yang · AI product, supply chain, agents</title>
+<meta name="description" content="Sarah Yang is an AI product leader. Twelve years making software move real boxes, from purchase order to doorstep. Now she builds with agents and knows where they get stuck.">
+<meta property="og:title" content="Sarah Yang · AI product, supply chain, agents">
+<meta property="og:description" content="Twelve years making software move real boxes. Now building with agents.">
+<meta name="theme-color" content="#F5F0E6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F5F0E6'/%3E%3Cpath d='M3 22h26' stroke='%231A1F1B' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='15' r='6' fill='%230E5B45'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+/* ───────── tokens ───────── */
+:root{
+  --paper:#F5F0E6; --paper2:#EDE6D8; --paper3:#E3DAC8;
+  --ink:#1A1F1B; --ink2:#535A52; --ink3:#8A8E82;
+  --hairline:#D8D0BF;
+  --em:#0E5B45; --em2:#0B3B2E; --em3:#134F3D;
+  --brass:#B4883A; --gold:#DDB766;
+  --bg:var(--paper); --fg:var(--ink); --mut:var(--ink2); --faint:var(--ink3); --hair:var(--hairline); --acc:var(--em); --soft:var(--paper2);
+  --serif:"Fraunces","Iowan Old Style",Georgia,serif;
+  --sans:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --out:cubic-bezier(.16,1,.3,1); --io:cubic-bezier(.65,0,.35,1);
+  --pad:clamp(1.25rem,4.17vw,5rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+::selection{background:var(--em);color:var(--paper)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:2px}
+h1,h2,h3,h4,p,ol,ul,figure,blockquote{margin:0;padding:0}
+ol,ul{list-style:none}
+.serif{font-family:var(--serif)}
+/* paper grain */
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .32  0 0 0 0 .26  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ───────── cover ───────── */
+#cover{min-height:100svh;display:flex;flex-direction:column;position:relative}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:1.5rem var(--pad) 0;font-size:.82rem;color:var(--ink2);letter-spacing:.01em}
+.bar .where{display:flex;gap:.6em;align-items:center}
+.bar .where i{width:6px;height:6px;border-radius:50%;background:var(--em);display:inline-block}
+.bar nav{display:flex;gap:1.6rem}
+.lnk{position:relative;color:var(--ink)}
+.lnk::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .5s var(--out)}
+.lnk:hover::after{transform:scaleX(1)}
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:clamp(1.5rem,4vh,3.5rem) var(--pad) clamp(1rem,2vh,2rem)}
+.hello{font:italic 400 clamp(1.05rem,1.5vw,1.4rem)/1 var(--serif);color:var(--ink2);margin:0 0 .5em .25em;font-variation-settings:"opsz" 30,"SOFT" 100}
+.name{font-family:var(--serif);font-weight:400;font-size:min(14.6vw,27vh,14.5rem);line-height:.9;letter-spacing:-.04em;margin-left:-.045em;white-space:nowrap;display:flex;align-items:baseline;cursor:default}
+.name .wd{display:inline-flex;overflow:hidden;padding:.06em 0 .12em;margin:-.06em 0 -.12em}
+.name .sp{width:.24em}
+.name .ch{display:inline-block;font-variation-settings:"opsz" 144,"wght" var(--w,420),"SOFT" var(--s,70),"WONK" 0;transition:font-variation-settings .35s var(--out);will-change:font-variation-settings}
+.name .pt{display:inline-block;width:.135em;height:.135em;border-radius:50%;background:var(--em);margin-left:.05em;transform-origin:50% 100%}
+.lede{font-family:var(--serif);font-size:clamp(1.25rem,2.05vw,1.95rem);line-height:1.28;letter-spacing:-.012em;max-width:27em;margin-top:clamp(1rem,2.6vh,2rem);font-variation-settings:"opsz" 40,"wght" 340,"SOFT" 60;text-wrap:balance}
+.lede em{font-style:italic;color:var(--em);font-variation-settings:"opsz" 40,"wght" 380,"SOFT" 100}
+.now{display:flex;flex-wrap:wrap;gap:.4rem 2.2rem;margin-top:clamp(.9rem,2.2vh,1.6rem);font-size:.86rem;color:var(--ink2)}
+.now b{font-weight:500;color:var(--ink)}
+.now span>i{font:italic 400 .95em var(--serif);color:var(--ink3);margin-right:.5em}
+
+.route{position:relative;padding-bottom:clamp(1.2rem,3vh,2.2rem)}
+#line{display:block;width:100%;height:auto;overflow:visible}
+#line .spine,#line .det path,.g path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}
+#line .det{opacity:0;transition:opacity .9s ease}
+#line .det.on{opacity:1}
+#line .ov{fill:none;stroke:var(--em);stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--out)}
+#line .stop.hot .ov{stroke-dashoffset:0}
+#line .stop.hot .det path{stroke:var(--em)}
+#line .det path{transition:stroke .3s}
+#line .hit{fill:transparent;cursor:pointer}
+#line .dot{fill:var(--em)}
+#line .halo{fill:var(--em);opacity:.14}
+.stops{display:grid;grid-template-columns:repeat(6,1fr);padding:0 4.1667%;margin-top:.2rem}
+.stops a{display:flex;flex-direction:column;align-items:center;text-align:center;padding:.5rem .25rem .2rem;opacity:0;transform:translateY(8px);transition:opacity .7s var(--out),transform .7s var(--out),color .25s}
+.stops a.on{opacity:1;transform:none}
+.stops .mini{display:none}
+.stops .tx{display:flex;flex-direction:column;align-items:center}
+.stops .n{font:italic 400 .9rem/1 var(--serif);color:var(--em);font-variation-settings:"opsz" 14,"SOFT" 100}
+.stops .t{font-family:var(--serif);font-size:clamp(1.3rem,2.15vw,2rem);line-height:1.1;letter-spacing:-.02em;margin-top:.18em;font-variation-settings:"opsz" 60,"wght" 400,"SOFT" 60;transition:font-variation-settings .4s var(--out)}
+.stops .d{font-size:clamp(.72rem,.92vw,.84rem);color:var(--ink2);margin-top:.3em;line-height:1.3}
+.stops a:hover,.stops a.hot{color:var(--em)}
+.stops a:hover .t,.stops a.hot .t{font-variation-settings:"opsz" 60,"wght" 600,"SOFT" 100}
+.stops a:hover .d,.stops a.hot .d{color:var(--em)}
+.keys{text-align:center;margin-top:clamp(.8rem,2vh,1.4rem);font-size:.7rem;color:var(--ink3);letter-spacing:.02em;opacity:0;transition:opacity 1.2s ease 4.6s}
+.go .keys{opacity:1}
+.keys kbd{font:inherit;border:1px solid var(--hairline);border-radius:3px;padding:0 .35em;margin:0 .1em}
+
+/* intro choreography */
+.js .hello,.js .lede,.js .now,.js .bar{opacity:0}
+.js .name .ch{transform:translateY(112%)}
+.js .name .pt{transform:scale(0)}
+.go .hello{animation:fade .9s .1s var(--out) forwards}
+.go .bar{animation:fade 1.2s .9s var(--out) forwards}
+.go .lede{animation:rise 1.1s .75s var(--out) forwards}
+.go .now{animation:rise 1.1s .95s var(--out) forwards}
+.go .name .ch{animation:letter 1.25s calc(.15s + var(--i)*.055s) var(--out) forwards}
+.go .name .pt{animation:pop .7s 1.05s var(--out) forwards}
+@keyframes fade{to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes letter{0%{transform:translateY(112%);font-variation-settings:"opsz" 144,"wght" 160,"SOFT" 100,"WONK" 0}60%{transform:none}100%{transform:none;font-variation-settings:"opsz" 144,"wght" 420,"SOFT" 70,"WONK" 0}}
+@keyframes pop{0%{transform:scale(0) translateY(-.9em)}55%{transform:scale(1.25) translateY(0)}100%{transform:scale(1)}}
+
+/* ───────── book (chapters) ───────── */
+#book{background:var(--bg);color:var(--fg);min-height:100svh;transition:background-color .5s ease,color .5s ease}
+#book[data-ch="agents"]{--bg:var(--em2);--fg:#F1EBDD;--mut:#B5C6B8;--faint:#7E9A8A;--hair:rgba(241,235,221,.17);--acc:var(--gold);--soft:#0F4636}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1.5rem;padding:.95rem var(--pad);background:var(--bg);border-bottom:1px solid var(--hair);transition:background-color .5s ease,border-color .5s}
+.home{font-family:var(--serif);font-size:1.28rem;letter-spacing:-.02em;white-space:nowrap;font-variation-settings:"opsz" 30,"wght" 460,"SOFT" 70;display:flex;align-items:baseline;gap:.12em}
+.home i{width:.24em;height:.24em;border-radius:50%;background:var(--acc);display:inline-block;transition:background-color .5s}
+.tabs{position:relative;display:flex;gap:clamp(.4rem,1.6vw,1.6rem);margin-left:auto;overflow-x:auto;scrollbar-width:none;padding:.2rem 0 .55rem}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{font-size:.92rem;color:var(--mut);white-space:nowrap;padding:.15rem .2rem;transition:color .25s}
+.tabs a i{font:italic 400 .82em var(--serif);margin-right:.45em;color:var(--faint)}
+.tabs a:hover,.tabs a[aria-current]{color:var(--fg)}
+.tabs .ind{position:absolute;left:0;bottom:.12rem;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--acc);transition:transform .7s var(--out),background-color .5s}
+.x{display:grid;place-items:center;width:2.3rem;height:2.3rem;flex:none;border:1px solid var(--hair);border-radius:50%;font-size:1.15rem;line-height:1;color:var(--fg);transition:background-color .25s,color .25s,border-color .25s}
+.x:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chap{display:none;padding:0 var(--pad) clamp(3rem,8vh,6rem)}
+.chap.is{display:block}
+.wrap{max-width:70rem;margin:0 auto}
+.ch-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,21rem);gap:2rem;align-items:end;padding:clamp(2.2rem,8vh,5.5rem) 0 clamp(1.6rem,4vh,3rem);border-bottom:1px solid var(--hair)}
+.ch-head .num{font:italic 400 1.15rem/1 var(--serif);color:var(--acc);margin:0 0 .5rem .3rem;font-variation-settings:"opsz" 20,"SOFT" 100}
+.ch-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(3.6rem,10.5vw,8.6rem);line-height:.9;letter-spacing:-.04em;margin-left:-.04em;font-variation-settings:"opsz" 144,"wght" 420,"SOFT" 70}
+.ch-head .dek{font-family:var(--serif);font-size:clamp(1.15rem,1.75vw,1.55rem);line-height:1.32;max-width:30em;margin-top:1.1rem;color:var(--fg);font-variation-settings:"opsz" 36,"wght" 340,"SOFT" 60;text-wrap:pretty}
+.art svg{display:block;width:100%;height:auto;overflow:visible}
+.g path{stroke:var(--fg)}
+.g .sp{stroke-dasharray:1;stroke-dashoffset:1}
+.g .dt{opacity:0}
+.is .g .sp{animation:draw 2.2s .25s var(--io) forwards}
+.is .g .dt{animation:fade .9s 1.6s ease forwards}
+.is .g .gd{animation:fade .6s 2.2s ease both}
+.g .gd{fill:var(--acc)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.kicker{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.note{font:italic 400 1rem/1.4 var(--serif);color:var(--mut);font-variation-settings:"opsz" 18,"SOFT" 100}
+.h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.6vw,3.1rem);line-height:1.04;letter-spacing:-.028em;font-variation-settings:"opsz" 96,"wght" 400,"SOFT" 70;text-wrap:balance}
+.h3 em{font-style:italic;color:var(--acc)}
+.sec{padding:clamp(2.6rem,7vh,5rem) 0;border-bottom:1px solid var(--hair)}
+.sec:last-of-type{border-bottom:0}
+.sec>.kicker{margin-bottom:1rem}
+.body{max-width:38em;color:var(--mut);margin-top:1.1rem}
+.body b,.body strong{color:var(--fg);font-weight:500}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--out),transform .9s var(--out);transition-delay:calc(var(--k,0)*70ms)}
+.js .rv.in{opacity:1;transform:none}
+.next{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:clamp(2rem,6vh,4rem) 0 0;border-top:1px solid var(--hair);margin-top:0}
+.next a.big{font-family:var(--serif);font-size:clamp(1.8rem,4.4vw,3.6rem);letter-spacing:-.03em;line-height:1;font-variation-settings:"opsz" 96,"wght" 400,"SOFT" 70;transition:font-variation-settings .45s var(--out),color .25s;display:inline-flex;align-items:baseline;gap:.35em}
+.next a.big small{font:italic 400 .36em var(--serif);color:var(--mut);letter-spacing:0}
+.next a.big:hover{font-variation-settings:"opsz" 96,"wght" 620,"SOFT" 100;color:var(--acc)}
+.next a.big .ar{display:inline-block;transition:transform .45s var(--out)}
+.next a.big:hover .ar{transform:translateX(.22em)}
+.next .back{font-size:.86rem;color:var(--mut)}
+
+/* ── i · work ── */
+.work-grid{display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:clamp(1.5rem,5vw,5rem);padding-top:clamp(2rem,5vh,3.4rem)}
+.rail{position:sticky;top:6.2rem;align-self:start;padding-left:1.25rem}
+.rail::before{content:"";position:absolute;left:3px;top:.55rem;bottom:.55rem;width:1px;background:var(--hair)}
+.rail .rd{position:absolute;left:0;top:.42rem;width:7px;height:7px;border-radius:50%;background:var(--acc);transition:transform .7s var(--out)}
+.rail a{display:block;font-size:.86rem;line-height:1.3;height:2.05rem;color:var(--faint);transition:color .3s}
+.rail a.cur{color:var(--fg)}
+.rail a:hover{color:var(--acc)}
+.rail .cap{font:italic 400 .86rem var(--serif);color:var(--mut);margin:1.3rem 0 0 -1.25rem;max-width:11rem;line-height:1.35}
+.stop-b{padding:0 0 clamp(2.4rem,6vh,4rem);scroll-margin-top:6rem}
+.stop-b+.stop-b{padding-top:clamp(2.4rem,6vh,4rem);border-top:1px solid var(--hair)}
+.stop-b header{display:grid;grid-template-columns:3rem 1fr;align-items:baseline;margin-bottom:1.3rem}
+.stop-b .no{font:italic 400 1rem var(--serif);color:var(--acc)}
+.stop-b h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,3vw,2.5rem);letter-spacing:-.026em;line-height:1.05;font-variation-settings:"opsz" 72,"wght" 420,"SOFT" 70}
+.stop-b .fig{grid-column:2;font-size:.88rem;color:var(--mut);margin-top:.35rem}
+.ledger li{display:grid;grid-template-columns:minmax(7.5rem,10.5rem) minmax(0,1fr) auto;gap:.3rem 1.4rem;align-items:baseline;padding:.85rem 0 .85rem 3rem;border-top:1px solid var(--hair)}
+.ledger li:first-child{border-top:0}
+.ledger .k{font-family:var(--serif);font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.1;letter-spacing:-.02em;white-space:nowrap;font-variation-settings:"opsz" 48,"wght" 440,"SOFT" 60;color:var(--fg)}
+.ledger .k.w{font-size:1.1rem;font-style:italic;font-variation-settings:"opsz" 24,"wght" 400,"SOFT" 100;color:var(--acc)}
+.ledger .v{color:var(--mut);font-size:.98rem;line-height:1.5}
+.ledger .v b{color:var(--fg);font-weight:500}
+.ledger .co{font-size:.68rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
+
+/* ── ii · agents ── */
+.trio{display:flex;gap:clamp(1.5rem,5vw,4rem);margin-top:2rem;flex-wrap:wrap}
+.trio div{display:flex;align-items:baseline;gap:.5rem}
+.trio b{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.03em;line-height:1;font-variation-settings:"opsz" 144,"wght" 380,"SOFT" 60;color:var(--acc)}
+.trio span{font-size:.9rem;color:var(--mut)}
+.flow{margin-top:2.6rem}
+.flow svg{display:block;width:100%;height:auto;overflow:visible}
+.flow svg .l{fill:none;stroke:var(--hair);stroke-width:1}
+.flow svg .r{fill:none;stroke:var(--faint);stroke-width:1;stroke-dasharray:2 5;stroke-linecap:round}
+.flow svg .nd{fill:var(--bg);stroke:var(--fg);stroke-width:1.2}
+.flow svg .mv{fill:var(--acc)}
+.flow svg text{font:italic 400 15px var(--serif);fill:var(--mut);text-anchor:middle}
+.cols{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:.6rem}
+.cols>div{padding:0 .9rem;text-align:center}
+.cols h4{font-family:var(--serif);font-weight:400;font-size:1.32rem;letter-spacing:-.015em;line-height:1.15;font-variation-settings:"opsz" 36,"wght" 460,"SOFT" 70}
+.cols .sub{font:italic 400 .86rem var(--serif);color:var(--acc);margin:.2rem 0 .7rem}
+.cols li{font-size:.82rem;line-height:1.4;color:var(--mut);padding:.32rem 0;border-top:1px solid var(--hair)}
+.exam{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:start;margin-top:1.4rem}
+.big1{font-family:var(--serif);font-weight:400;font-size:clamp(3.4rem,9vw,7.6rem);line-height:.92;letter-spacing:-.04em;font-variation-settings:"opsz" 144,"wght" 380,"SOFT" 70}
+.big1 em{font-style:italic;color:var(--acc)}
+.dots28{display:grid;grid-template-columns:repeat(14,1fr);gap:.55rem;max-width:26rem;margin-top:1.6rem}
+.dots28 i{aspect-ratio:1;border-radius:50%;border:1px solid var(--faint);opacity:.25;transform:scale(.6)}
+.in .dots28 i{animation:tick .5s calc(var(--i)*45ms + .2s) var(--out) forwards}
+.in .dots28 i.hit{animation:hit .9s calc(var(--i)*45ms + .2s) var(--out) forwards}
+@keyframes tick{to{opacity:1;transform:none}}
+@keyframes hit{0%{opacity:.25;transform:scale(.6)}50%{transform:scale(1.5);background:var(--acc);border-color:var(--acc);opacity:1}100%{transform:none;background:var(--acc);border-color:var(--acc);opacity:1}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.4rem}
+.facts li{padding:1.05rem 0;border-top:1px solid var(--hair)}
+.facts b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,3.2vw,2.7rem);letter-spacing:-.03em;line-height:1;font-variation-settings:"opsz" 96,"wght" 400,"SOFT" 60;font-feature-settings:"tnum"}
+.facts b small{font-size:.5em;color:var(--mut);letter-spacing:0;margin-left:.15em}
+.facts li>span{display:block;font-size:.86rem;line-height:1.45;color:var(--mut);margin-top:.45rem}
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);margin-top:2.2rem;position:relative}
+.funnel::before{content:"";position:absolute;left:0;right:0;top:3.35rem;height:1px;background:var(--hair)}
+.funnel div{position:relative;padding-right:1.2rem}
+.funnel div::after{content:"";position:absolute;left:0;top:calc(3.35rem - 3px);width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.funnel b{display:block;height:3.35rem;font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.4vw,3.2rem);letter-spacing:-.03em;line-height:1;font-variation-settings:"opsz" 96,"wght" 400,"SOFT" 60;font-feature-settings:"tnum"}
+.funnel span{display:block;font-size:.86rem;line-height:1.45;color:var(--mut);margin-top:1.1rem;max-width:15em}
+.sq57{display:grid;grid-template-columns:repeat(19,1fr);gap:5px;max-width:32rem;margin-top:2.6rem}
+.sq57 i{aspect-ratio:1;border:1px solid var(--faint);border-radius:2px;opacity:.55}
+.sq57 i.a{background:var(--acc);border-color:var(--acc);opacity:1}
+.sq57 i.b{border-color:var(--acc);opacity:1;background:linear-gradient(135deg,var(--acc) 0 50%,transparent 50%)}
+.legend{display:flex;gap:1.6rem;flex-wrap:wrap;font-size:.8rem;color:var(--mut);margin-top:.9rem}
+.legend b{color:var(--fg);font-weight:500}
+.pull{font-family:var(--serif);font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.22;letter-spacing:-.018em;max-width:24em;margin-top:2.6rem;font-variation-settings:"opsz" 60,"wght" 340,"SOFT" 80;text-wrap:balance}
+.pull em{font-style:italic;color:var(--acc)}
+.tbl{width:100%;border-collapse:collapse;margin-top:2rem;font-size:.92rem}
+.tbl th{font-size:.68rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);text-align:left;padding:0 1rem .7rem 0}
+.tbl td{vertical-align:top;padding:.85rem 1rem .85rem 0;border-top:1px solid var(--hair);color:var(--mut);line-height:1.45}
+.tbl td:first-child{font:italic 400 1rem var(--serif);color:var(--acc);width:2.4rem}
+.tbl td:nth-child(2){color:var(--fg);width:34%}
+.tbl td:nth-child(2) b{display:block;font-family:var(--serif);font-weight:400;font-size:1.22rem;letter-spacing:-.012em;font-variation-settings:"opsz" 30,"wght" 460,"SOFT" 70;margin-bottom:.15rem}
+.tbl td:nth-child(2) span{color:var(--mut);font-size:.86rem}
+.tbl td.me{color:var(--fg)}
+.walls{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:2.2rem;border-top:1px solid var(--hair)}
+.walls li{padding:1.2rem 1.2rem 0 0}
+.walls li+li{padding-left:1.2rem;border-left:1px solid var(--hair)}
+.walls i{font:italic 400 .95rem var(--serif);color:var(--acc)}
+.walls b{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem;line-height:1.15;letter-spacing:-.012em;margin:.35rem 0 .5rem;font-variation-settings:"opsz" 30,"wght" 460,"SOFT" 70}
+.walls span{font-size:.86rem;line-height:1.45;color:var(--mut);display:block}
+
+/* ── iii · builds ── */
+.builds li{display:grid;grid-template-columns:8.25rem minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1.2rem,3.5vw,3.2rem);align-items:start;padding:clamp(1.6rem,4vh,2.4rem) 0;border-top:1px solid var(--hair)}
+.builds li:first-child{border-top:0}
+.tile{width:8.25rem;aspect-ratio:1;background:var(--paper2);display:block}
+.tile .c{transform-box:fill-box;transform-origin:center;transition:transform .9s var(--out);transition-delay:calc(var(--d)*45ms)}
+.builds li:hover .tile .c{transform:rotate(90deg)}
+.builds .tag{font-size:.68rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--acc)}
+.builds h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.55rem,2.6vw,2.15rem);line-height:1.08;letter-spacing:-.024em;margin-top:.45rem;font-variation-settings:"opsz" 72,"wght" 420,"SOFT" 70;text-wrap:balance}
+.builds .when{font:italic 400 .92rem var(--serif);color:var(--mut);margin-top:.5rem}
+.builds p.v{color:var(--mut);font-size:.98rem;line-height:1.55}
+.builds p.v b{color:var(--fg);font-weight:500}
+.builds p.v+p.v{margin-top:.7rem}
+
+/* ── iv · takes ── */
+.takes li{display:grid;grid-template-columns:5.5rem minmax(0,1.1fr) minmax(0,1fr);gap:1rem clamp(1.2rem,3.5vw,3.2rem);padding:clamp(1.5rem,4vh,2.3rem) 0;border-top:1px solid var(--hair);align-items:start}
+.takes li:first-child{border-top:0}
+.takes .q-n{font-family:var(--serif);font-size:clamp(2.2rem,4vw,3.2rem);line-height:.9;letter-spacing:-.03em;color:var(--acc);font-variation-settings:"opsz" 144,"wght" 200,"SOFT" 100;transition:font-variation-settings .6s var(--out);font-feature-settings:"tnum"}
+.takes li:hover .q-n{font-variation-settings:"opsz" 144,"wght" 700,"SOFT" 100}
+.takes h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.4rem,2.5vw,2.05rem);line-height:1.14;letter-spacing:-.022em;font-variation-settings:"opsz" 60,"wght" 400,"SOFT" 70;text-wrap:balance}
+.takes .at{font-size:.68rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin-top:.8rem}
+.takes p.a{color:var(--mut);line-height:1.55;font-size:.98rem;padding-top:.3rem}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 3rem;margin-top:1.6rem}
+.rules li{display:grid;grid-template-columns:2.6rem 1fr;padding:1.05rem 0;border-top:1px solid var(--hair);font-family:var(--serif);font-size:1.22rem;line-height:1.25;letter-spacing:-.012em;font-variation-settings:"opsz" 30,"wght" 400,"SOFT" 70}
+.rules i{font-style:italic;color:var(--acc);font-size:.9rem;padding-top:.2em}
+.quote{font-family:var(--serif);font-size:clamp(1.7rem,3.6vw,3rem);line-height:1.12;letter-spacing:-.026em;max-width:20em;font-variation-settings:"opsz" 96,"wght" 340,"SOFT" 90;text-wrap:balance}
+.quote+.note{margin-top:1.2rem}
+
+/* ── v · journey ── */
+.places{display:grid;grid-template-columns:repeat(4,1fr);position:relative;margin-top:clamp(2rem,5vh,3.2rem)}
+.places::before{content:"";position:absolute;left:0;right:8%;top:3px;height:1px;background:var(--fg);transform-origin:left;transform:scaleX(0);transition:transform 2.2s var(--io) .2s}
+.places.in::before{transform:scaleX(1)}
+.places div{padding-top:1.3rem;position:relative}
+.places div::before{content:"";position:absolute;left:0;top:0;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1.2px solid var(--fg)}
+.places div:last-child::before{background:var(--acc);border-color:var(--acc)}
+.places b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.1rem,2vw,1.6rem);letter-spacing:-.02em;font-variation-settings:"opsz" 40,"wght" 440,"SOFT" 70}
+.places span{font-size:.82rem;color:var(--mut)}
+.rec li{display:grid;grid-template-columns:9.5rem minmax(0,1fr) minmax(0,1.2fr);gap:.4rem clamp(1.2rem,3.5vw,3.2rem);padding:1.5rem 0;border-top:1px solid var(--hair);align-items:baseline}
+.rec li:first-child{border-top:0}
+.rec .y{font-family:var(--serif);font-size:1.12rem;letter-spacing:-.01em;color:var(--acc);font-variation-settings:"opsz" 24,"wght" 400,"SOFT" 80;font-feature-settings:"tnum";white-space:nowrap}
+.rec h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.12;letter-spacing:-.02em;font-variation-settings:"opsz" 48,"wght" 440,"SOFT" 70}
+.rec .o{font-size:.86rem;color:var(--mut);margin-top:.3rem}
+.rec p.v{color:var(--mut);font-size:.96rem;line-height:1.55}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,5vw,4.5rem)}
+.plain li{padding:.85rem 0;border-top:1px solid var(--hair);color:var(--mut);font-size:.98rem;line-height:1.5}
+.plain li b{color:var(--fg);font-weight:500}
+
+/* ── vi · hello ── */
+.hi{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(2rem,6vw,6rem);align-items:start;padding-top:clamp(2rem,6vh,4rem)}
+.hi .say{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.5rem);line-height:1.16;letter-spacing:-.024em;max-width:19em;font-variation-settings:"opsz" 72,"wght" 340,"SOFT" 80;text-wrap:balance}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem}
+.btn{display:inline-flex;align-items:center;gap:.7em;padding:.85rem 1.35rem;border-radius:999px;border:1px solid var(--fg);font-size:.95rem;font-weight:500;transition:background-color .3s,color .3s,border-color .3s}
+.btn.p{background:var(--em);border-color:var(--em);color:var(--paper)}
+.btn.p:hover{background:var(--em2);border-color:var(--em2)}
+.btn:not(.p):hover{background:var(--fg);color:var(--bg)}
+.btn .ar{transition:transform .4s var(--out)}
+.btn:hover .ar{transform:translate(.15em,-.15em)}
+.portrait{aspect-ratio:4/5;background:var(--paper2);position:relative;display:grid;place-items:center;overflow:hidden}
+.portrait .mono{font-family:var(--serif);font-style:italic;font-size:clamp(7rem,14vw,12rem);line-height:1;color:var(--paper3);font-variation-settings:"opsz" 144,"wght" 300,"SOFT" 100;display:flex;align-items:baseline}
+.portrait .mono i{width:.1em;height:.1em;border-radius:50%;background:var(--em);margin-left:.04em}
+.portrait figcaption{position:absolute;left:1rem;bottom:.8rem;right:1rem}
+.colo{margin-top:clamp(3rem,9vh,6rem);padding-top:1.4rem;border-top:1px solid var(--hair);display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:1rem 3rem;font-size:.86rem;color:var(--mut);line-height:1.55}
+.colo p{max-width:44em}
+.foot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:2.2rem;font-size:.78rem;color:var(--faint)}
+
+/* wipe */
+.wipe{position:fixed;inset:0;z-index:60;background:var(--em2);pointer-events:none;visibility:hidden}
+
+/* ───────── responsive ───────── */
+@media (max-width:860px){
+  body{font-size:16px}
+  .bar .where span{display:none}
+  .hero{justify-content:flex-start;padding-top:2.4rem}
+  .name{font-size:min(19vw,6.4rem)}
+  #line,.keys{display:none}
+  .stops{grid-template-columns:1fr;padding:0 var(--pad);margin-top:.6rem;position:relative}
+  .stops::before{content:"";position:absolute;left:calc(var(--pad) + 2.9rem);top:1.2rem;bottom:1.6rem;width:1px;background:var(--hairline);display:none}
+  .stops a{flex-direction:row;align-items:center;text-align:left;gap:1.1rem;padding:.55rem 0;border-top:1px solid var(--hairline)}
+  .stops .mini{display:block;width:5.6rem;flex:none}
+  .stops .mini svg{display:block;width:100%;height:auto}
+  .stops .tx{display:grid;grid-template-columns:1.9rem 1fr;align-items:baseline}
+  .stops .t{font-size:1.55rem;margin:0}
+  .stops .d{grid-column:2;font-size:.82rem}
+  .top{gap:.8rem;padding:.7rem var(--pad)}
+  .home{font-size:1.1rem}
+  .tabs{margin-left:0;flex:1;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .ch-head{grid-template-columns:1fr}
+  .ch-head .art{max-width:13rem;order:-1;margin-left:-1rem}
+  .work-grid{grid-template-columns:1fr}
+  .rail{display:none}
+  .stop-b header{grid-template-columns:2.2rem 1fr}
+  .ledger li{grid-template-columns:1fr auto;padding-left:2.2rem}
+  .ledger .v{grid-column:1/-1;grid-row:2}
+  .cols{grid-template-columns:1fr;gap:1.6rem}
+  .cols>div{text-align:left;padding:0}
+  .flow svg{display:none}
+  .exam,.two,.hi,.rules{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .funnel{grid-template-columns:repeat(2,1fr);gap:1.6rem 0}
+  .funnel::before,.funnel div::after{display:none}
+  .funnel b{height:auto}
+  .funnel span{margin-top:.5rem}
+  .walls{grid-template-columns:1fr 1fr}
+  .walls li,.walls li+li{padding:1.1rem 1rem 1.1rem 0;border-left:0;border-bottom:1px solid var(--hair)}
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto!important}
+  .tbl tr{padding:.9rem 0;border-top:1px solid var(--hair);position:relative;padding-left:2.2rem}
+  .tbl td{border:0;padding:.15rem 0}
+  .tbl td:first-child{position:absolute;left:0;top:.95rem}
+  .tbl td[data-l]:not(:empty)::before{content:attr(data-l) " · ";font-size:.66rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .builds li{grid-template-columns:4.6rem 1fr;gap:1rem 1.1rem}
+  .tile{width:4.6rem}
+  .builds li>div:last-child{grid-column:1/-1}
+  .takes li{grid-template-columns:3rem 1fr}
+  .takes p.a{grid-column:2}
+  .places b{font-size:1rem}
+  .places span{font-size:.72rem}
+  .rec li{grid-template-columns:1fr}
+  .portrait{max-width:16rem}
+  .colo{grid-template-columns:1fr}
+  .next{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+
+<!-- shared ink filter: gives ruled geometry a hand-inked wobble -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="ink" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1480" height="260"><feTurbulence type="fractalNoise" baseFrequency=".032" numOctaves="2" seed="11" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.6" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+
+<!-- ═════════════ COVER ═════════════ -->
+<div id="cover">
+  <header class="bar">
+    <div class="where"><i></i><span>Bentonville, Arkansas</span><span id="clock"></span></div>
+    <nav><a class="lnk" href="https://www.linkedin.com/in/zhuoyangusc/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="lnk" href="#hello">Say hi</a></nav>
+  </header>
+
+  <section class="hero">
+    <p class="hello">hello, I’m</p>
+    <h1 class="name" id="name" aria-label="Sarah Yang">Sarah Yang</h1>
+    <p class="lede">AI product leader. Twelve years making software move real boxes, from purchase order to doorstep. Now I build with agents, and <em>I know where they get stuck.</em></p>
+    <p class="now"><span><i>now</i><b>Nordstrom</b> · product for fulfillment and transportation</span><span><i>before</i><b>WorkFX AI</b> · co-founder</span><span><i>first</i><b>Yamibuy</b> · founding product team</span></p>
+  </section>
+
+  <nav class="route" aria-label="Chapters">
+    <svg id="line" viewBox="0 0 1440 190" role="presentation"></svg>
+    <ol class="stops" id="stops">
+      <li><a href="#work" data-i="0"><span class="mini"></span><span class="tx"><span class="n">i</span><span class="t">Work</span><span class="d">twelve years, end to end</span></span></a></li>
+      <li><a href="#agents" data-i="1"><span class="mini"></span><span class="tx"><span class="n">ii</span><span class="t">Agents</span><span class="d">how I run them, measured</span></span></a></li>
+      <li><a href="#builds" data-i="2"><span class="mini"></span><span class="tx"><span class="n">iii</span><span class="t">Builds</span><span class="d">nights and weekends</span></span></a></li>
+      <li><a href="#takes" data-i="3"><span class="mini"></span><span class="tx"><span class="n">iv</span><span class="t">Takes</span><span class="d">what I ask first</span></span></a></li>
+      <li><a href="#journey" data-i="4"><span class="mini"></span><span class="tx"><span class="n">v</span><span class="t">Journey</span><span class="d">Jilin to Bentonville</span></span></a></li>
+      <li><a href="#hello" data-i="5"><span class="mini"></span><span class="tx"><span class="n">vi</span><span class="t">Hello</span><span class="d">the doorstep</span></span></a></li>
+    </ol>
+    <p class="keys" aria-hidden="true">pick a stop, or press <kbd>1</kbd>–<kbd>6</kbd></p>
+  </nav>
+</div>
+
+<!-- ═════════════ BOOK ═════════════ -->
+<div id="book" hidden>
+  <header class="top">
+    <a class="home" href="#" aria-label="Sarah Yang, back to the cover">Sarah Yang<i></i></a>
+    <nav class="tabs" id="tabs" aria-label="Chapters">
+      <a href="#work"><i>i</i>Work</a><a href="#agents"><i>ii</i>Agents</a><a href="#builds"><i>iii</i>Builds</a><a href="#takes"><i>iv</i>Takes</a><a href="#journey"><i>v</i>Journey</a><a href="#hello"><i>vi</i>Hello</a>
+      <span class="ind" aria-hidden="true"></span>
+    </nav>
+    <a class="x" href="#" aria-label="Close, back to the cover">×</a>
+  </header>
+
+  <main>
+  <!-- ───── i · WORK ───── -->
+  <article class="chap" id="ch-work"><div class="wrap">
+    <header class="ch-head">
+      <div><p class="num">i</p><h2>Work</h2>
+        <p class="dek">Twelve years on one retail supply chain. I have shipped product at every stop between the purchase order and the return label.</p></div>
+      <div class="art" data-g="0"></div>
+    </header>
+
+    <div class="work-grid">
+      <nav class="rail" id="rail" aria-label="Stops on the chain">
+        <span class="rd"></span>
+        <a href="#s1">Plan &amp; buy</a><a href="#s2">Inbound &amp; warehouse</a><a href="#s3">Storefront &amp; promise</a><a href="#s4">Allocate &amp; route</a><a href="#s5">Robotic pick</a><a href="#s6">Transportation</a><a href="#s7">Last mile</a><a href="#s8">Returns &amp; marketplace</a>
+        <p class="cap">One order, read top to bottom. Every stop has carried my name on the roadmap.</p>
+      </nav>
+
+      <div>
+        <section class="stop-b rv" id="s1">
+          <header><span class="no">01</span><h3>Plan &amp; buy</h3><p class="fig">Demand, replenishment, purchase orders, network design</p></header>
+          <ul class="ledger">
+            <li><b class="k">+13%</b><span class="v">in-stock rate, from a demand-driven <b>replenishment and allocation algorithm</b> wired into the purchase-order system.</span><span class="co">Yamibuy</span></li>
+            <li><b class="k">3 months</b><span class="v">to launch the <b>purchase-order system</b>.</span><span class="co">Yamibuy</span></li>
+            <li><b class="k w">Network</b><span class="v">Distribution-center site selection, multi-warehouse fulfillment, transfer balancing.</span><span class="co">Yamibuy</span></li>
+          </ul>
+        </section>
+
+        <section class="stop-b rv" id="s2">
+          <header><span class="no">02</span><h3>Inbound &amp; warehouse</h3><p class="fig">Receiving, WMS, inventory accuracy, pick and pack</p></header>
+          <ul class="ledger">
+            <li><b class="k">38h → 13h</b><span class="v">click-to-ship, on a <b>warehouse management system built in house in three months</b> for desktop, mobile and web.</span><span class="co">Yamibuy</span></li>
+            <li><b class="k">10×</b><span class="v">fulfillment throughput, from 400K to 4M+ units a year.</span><span class="co">Yamibuy</span></li>
+            <li><b class="k">+28%</b><span class="v">inventory accuracy, with real-time visibility on the floor.</span><span class="co">Yamibuy</span></li>
+            <li><b class="k">240K sq ft</b><span class="v">warehouse stood up, layout to go-live, in under two months.</span><span class="co">Yamibuy</span></li>
+          </ul>
+        </section>
+
+        <section class="stop-b rv" id="s3">
+          <header><span class="no">03</span><h3>Storefront &amp; promise</h3><p class="fig">The delivery date a customer sees before they buy</p></header>
+          <ul class="ledger">
+            <li><b class="k">−2.5 days</b><span class="v">on the delivery promise, from an <b>ML promise system</b> tuned by continuous experimentation. Conversion up 5%.</span><span class="co">Nordstrom</span></li>
+            <li><b class="k">+20%</b><span class="v">promise accuracy for third-party sellers, on a <b>Marketplace Promise</b> product built from zero.</span><span class="co">Nordstrom</span></li>
+            <li><b class="k w">In flight</b><span class="v">I originated and lead an enterprise program to redesign how the delivery promise is computed and kept. Aligned across inventory, transportation, operations and stores. Pre-launch, so no results claimed.</span><span class="co">Nordstrom</span></li>
+          </ul>
+        </section>
+
+        <section class="stop-b rv" id="s4">
+          <header><span class="no">04</span><h3>Allocate &amp; route</h3><p class="fig">Order management, sourcing logic, ML routing</p></header>
+          <ul class="ledger">
+            <li><b class="k">11 functions</b><span class="v">led to ship next-generation <b>distributed order management</b> with intelligent order allocation, from design through A/B test to launch.</span><span class="co">Nordstrom</span></li>
+            <li><b class="k">400+</b><span class="v">locations routed by the <b>ML order-routing</b> product. I co-defined features, scoring logic and evaluation metrics with data science.</span><span class="co">Nordstrom</span></li>
+          </ul>
+        </section>
+
+        <section class="stop-b rv" id="s5">
+          <header><span class="no">05</span><h3>Robotic pick</h3><p class="fig">Goods-to-person automation</p></header>
+          <ul class="ledger">
+            <li><b class="k">−90%</b><span class="v">footprint. Delivered <b>Nordstrom’s first robotic fulfillment center</b>.</span><span class="co">Nordstrom</span></li>
+            <li><b class="k">3 × 4</b><span class="v">Three parallel programs across four vendors, one holiday deadline.</span><span class="co">Nordstrom</span></li>
+            <li><b class="k">−70%</b><span class="v">troubleshooting time, from the operations-support app I built for the floor.</span><span class="co">Nordstrom</span></li>
+          </ul>
+        </section>
+
+        <section class="stop-b rv" id="s6">
+          <header><span class="no">06</span><h3>Transportation</h3><p class="fig">Carriers, rate shopping, sort, linehaul</p></header>
+          <ul class="ledger">
+            <li><b class="k">$50M+</b><span class="v">in impact through <b>carrier management, rate shopping, and routing and promise optimization</b>.</span><span class="co">Nordstrom</span></li>
+            <li><b class="k">400+</b><span class="v">locations on one <b>outbound transportation platform</b>, launched with 30+ cross-functional partners.</span><span class="co">Nordstrom</span></li>
+            <li><b class="k">3</b><span class="v">senior PMs I lead today on the enterprise fulfillment and transportation portfolio.</span><span class="co">Nordstrom</span></li>
+          </ul>
+        </section>
+
+        <section class="stop-b rv" id="s7">
+          <header><span class="no">07</span><h3>Last mile</h3><p class="fig">Same-day, gig carriers, the doorstep</p></header>
+          <ul class="ledger">
+            <li><b class="k w">Gig carriers</b><span class="v">integrated into the delivery network for same-day.</span><span class="co">Nordstrom</span></li>
+            <li><b class="k w">Roadmap</b><span class="v">I own the multi-year delivery-optimization roadmap.</span><span class="co">Nordstrom</span></li>
+          </ul>
+        </section>
+
+        <section class="stop-b rv" id="s8">
+          <header><span class="no">08</span><h3>Returns &amp; marketplace</h3><p class="fig">Third-party sellers, reverse logistics</p></header>
+          <ul class="ledger">
+            <li><b class="k">0 → 1</b><span class="v">merchant return flow, built as part of <b>Marketplace Promise &amp; Returns</b>.</span><span class="co">Nordstrom</span></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    <footer class="next"><a class="big" href="#agents"><small>next</small>Agents <span class="ar">→</span></a><a class="back lnk" href="#">back to the line</a></footer>
+  </div></article>
+
+  <!-- ───── ii · AGENTS ───── -->
+  <article class="chap" id="ch-agents"><div class="wrap">
+    <header class="ch-head">
+      <div><p class="num">ii</p><h2>Agents</h2>
+        <p class="dek">I’m a product manager. I built the agent operating system anyway, ran real work on it for four months, and measured it, including the parts that don’t flatter.</p></div>
+      <div class="art" data-g="1"></div>
+    </header>
+
+    <section class="sec">
+      <p class="kicker rv">The system</p>
+      <h3 class="h3 rv">Agents do the work. Checks run <em>before</em> a leader sees it.</h3>
+      <p class="body rv">A Claude Code operating system carried a cross-functional supply-chain strategy program end to end. Author, admin and reviewer agents each have one narrow job. I keep the framing, the anchor calls and the send button.</p>
+      <div class="trio rv"><div><b data-n="25">25</b><span>skills</span></div><div><b data-n="9">9</b><span>agents</span></div><div><b data-n="14">14</b><span>hooks</span></div></div>
+
+      <div class="flow rv">
+        <svg viewBox="0 0 1000 122" aria-hidden="true">
+          <path class="l" d="M100,30 L900,30"/>
+          <path class="r" d="M900,30 C968,30 968,98 900,98 L100,98 C32,98 32,30 100,30"/>
+          <text x="500" y="92">corrections come back as rules</text>
+          <circle class="nd" cx="100" cy="30" r="5.5"/><circle class="nd" cx="300" cy="30" r="5.5"/><circle class="nd" cx="500" cy="30" r="5.5"/><circle class="nd" cx="700" cy="30" r="5.5"/><circle class="nd" cx="900" cy="30" r="5.5"/>
+          <circle class="mv" r="6.5"><animateMotion dur="11s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.15;.3;.45;.6;1" keyPoints="0;.1126;.2252;.3378;.4504;1" keySplines=".65 0 .35 1;.65 0 .35 1;.65 0 .35 1;.65 0 .35 1;.5 0 .5 1" path="M100,30 L900,30 C968,30 968,98 900,98 L100,98 C32,98 32,30 100,30"/></circle>
+        </svg>
+        <div class="cols">
+          <div><h4>Inputs</h4><p class="sub">raw context, kept as files</p><ul><li>Meeting transcripts</li><li>One source-of-truth ledger per quantity</li><li>Live systems over MCP</li><li>Production data, re-derived before reuse</li></ul></div>
+          <div><h4>Agents</h4><p class="sub">each with a narrow job</p><ul><li>Author drafts complete artifacts</li><li>Admin keeps the decision log</li><li>Reviewer personas, built from what real reviewers said</li></ul></div>
+          <div><h4>Gates</h4><p class="sub">before any stakeholder</p><ul><li>Cold-review agents with a pass bar</li><li>Blind A/B, skill against no skill</li><li>Machine checks for page, deck, film and message</li><li>Read-back after publishing</li></ul></div>
+          <div><h4>Me</h4><p class="sub">the part that stays human</p><ul><li>Framing and anchor calls</li><li>Stakeholders</li><li>Taste</li><li>Nothing sends until I say ok</li></ul></div>
+          <div><h4>Feedback</h4><p class="sub">nothing is corrected twice</p><ul><li>My corrections, dated</li><li>Learning cards</li><li>An enforcement ledger</li><li>A weekly trust dashboard</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <p class="kicker rv">Measured</p>
+      <div class="exam">
+        <div class="rv">
+          <p class="big1">My checks caught <em>1 of 28.</em></p>
+          <div class="dots28" id="dots28" aria-hidden="true"></div>
+          <p class="body">I held out 28 of my own past corrections the system had never seen and ran it as a final exam. It caught one. More than half the misses were questions of taste. So rules were never the bottleneck, and the work moved to calibrating judgment.</p>
+        </div>
+        <ul class="facts rv">
+          <li><b><span data-n="267">267</span></b><span>deliveries in the baseline. Three weeks of my own work, tracked weekly with confidence intervals.</span></li>
+          <li><b><span data-n="74.5" data-f="1">74.5</span><small>%</small></b><span>accepted first time. The number the whole system exists to move.</span></li>
+          <li><b><span data-n="11">11</span><small>%</small></b><span>corrections per delivery, counted from my replies. The agent’s opinion of itself doesn’t count.</span></li>
+          <li><b><span data-n="54">54</span><small>% vs 50</small></b><span>A judge agent agreed with me 54% of the time against a 50% coin-flip baseline. It stays a reminder. It does not get to be a gate.</span></li>
+          <li><b>4<small> of 4</small></b><span>blind A/B rounds won by the skill, up from 2 of 4 after one round of fixes.</span></li>
+          <li><b><span data-n="69">69</span><small>% / </small><span data-n="73">73</span><small>%</small></b><span>precision and recall on my evidence gate. The bar to let it block is 90% recall, so for now it only watches.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <p class="kicker rv">The correction ledger</p>
+      <h3 class="h3 rv">The second time I correct something, it becomes <em>a check.</em></h3>
+      <div class="funnel rv">
+        <div><b data-n="383">383</b><span>dated corrections, written down as I made them</span></div>
+        <div><b data-n="37">37</b><span>learning cards distilled from them</span></div>
+        <div><b data-n="57">57</b><span>rows in the enforcement ledger</span></div>
+        <div><b data-n="15">15</b><span>live as structure or hard checks</span></div>
+      </div>
+      <div class="sq57 rv" id="sq57" aria-hidden="true"></div>
+      <p class="legend rv"><span><b>15</b> enforced</span><span><b>18</b> upgrading to a hard check</span><span><b>24</b> still text only</span></p>
+      <p class="pull rv">A rule the agent can read is the weakest kind. I trust the ones it <em>cannot get past.</em></p>
+    </section>
+
+    <section class="sec">
+      <p class="kicker rv">Division of labor</p>
+      <h3 class="h3 rv">What I hand to an agent, and what I <em>keep.</em></h3>
+      <p class="body rv">Eight phases take a strategy from nothing to a commitment. For each one I wrote down which part an agent can carry and which part stays with a person.</p>
+      <table class="tbl rv">
+        <thead><tr><th></th><th>The move</th><th>An agent can take</th><th>Stays with me</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td><b>Anchor</b><span>One-sentence North Star and the forces it holds in tension.</span></td><td data-l="Agent">Drafting from transcripts</td><td class="me" data-l="Me">Judging what the real object is</td></tr>
+          <tr><td>1</td><td><b>Root in source</b><span>One source of truth per quantity. Re-derive before reuse.</span></td><td data-l="Agent">Extraction and capture</td><td class="me" data-l="Me"></td></tr>
+          <tr><td>2</td><td><b>Frame</b><span>Reduce symptoms to a few roots on one load-bearing chain.</span></td><td data-l="Agent">Proposing candidate groupings</td><td class="me" data-l="Me">Choosing the chain</td></tr>
+          <tr><td>3</td><td><b>Pressure-test</b><span>Review from three sides: data, business, builders.</span></td><td data-l="Agent">Mapping and definition checks</td><td class="me" data-l="Me"></td></tr>
+          <tr><td>4</td><td><b>Consolidate</b><span>One canonical requirements layer.</span></td><td data-l="Agent">Most of it. The first agent target.</td><td class="me" data-l="Me"></td></tr>
+          <tr><td>5</td><td><b>Target state</b><span>Show the future experience, grounded in real screens.</span></td><td data-l="Agent">Assembly</td><td class="me" data-l="Me">Taste</td></tr>
+          <tr><td>6</td><td><b>Competitors</b><span>Full-funnel teardown.</span></td><td data-l="Agent">The teardown itself</td><td class="me" data-l="Me">The “so what”</td></tr>
+          <tr><td>7</td><td><b>Commit</b><span>One statement and a few measures with paired guardrails.</span></td><td data-l="Agent">Mechanical checks on the measures</td><td class="me" data-l="Me">The statement</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sec">
+      <p class="kicker rv">What breaks in a real enterprise</p>
+      <h3 class="h3 rv">Four walls I hit. None of them was <em>the model.</em></h3>
+      <ul class="walls rv">
+        <li><i>01</i><b>Identity and model access</b><span>Reaching a model at all runs through SSO and cloud routing.</span></li>
+        <li><i>02</i><b>Security intake</b><span>A team-facing bot is a new application. It waits in the same queue as every other one.</span></li>
+        <li><i>03</i><b>Endpoint security</b><span>Agent shell commands get flagged like any unknown process. My fix was a pre-execution command guard.</span></li>
+        <li><i>04</i><b>Missing connectors</b><span>The agent can only be as current as the systems it is allowed to read.</span></li>
+      </ul>
+      <p class="pull rv">Enterprise agents get stuck on ownership long before they get stuck on capability.</p>
+      <p class="body rv"><b>Where this stands, honestly.</b> It is proven on one person’s work. Leaders consumed its outputs and acted on them. A team pilot is the next step.</p>
+    </section>
+
+    <footer class="next"><a class="big" href="#builds"><small>next</small>Builds <span class="ar">→</span></a><a class="back lnk" href="#">back to the line</a></footer>
+  </div></article>
+
+  <!-- ───── iii · BUILDS ───── -->
+  <article class="chap" id="ch-builds"><div class="wrap">
+    <header class="ch-head">
+      <div><p class="num">iii</p><h2>Builds</h2>
+        <p class="dek">Things I made with agents outside the day job. A company, a research desk, a school for a four-year-old, and the rules that keep the agents honest.</p></div>
+      <div class="art" data-g="2"></div>
+    </header>
+
+    <ul class="builds" id="buildlist" style="padding-top:clamp(1rem,3vh,2rem)">
+      <li class="rv"><svg class="tile" data-seed="11"></svg>
+        <div><p class="tag">Company</p><h3>WorkFX AI</h3><p class="when">Co-founder, 2025 to 2026</p></div>
+        <div><p class="v">A multi-agent platform built on an <b>Organize → Plan → Execute → Measure</b> workflow, with growth agents for AI search and a shopping assistant that recommends from a user’s profile.</p><p class="v"><b>Thousands of active users</b> in its first three months.</p></div></li>
+      <li class="rv"><svg class="tile" data-seed="23"></svg>
+        <div><p class="tag">At work, 0 → 1</p><h3>Supply Chain Strategy Agent</h3><p class="when">In use by my leadership and me</p></div>
+        <div><p class="v">Agent skills connected to the data warehouse. They <b>mine the data for insight</b>, run deep research and competitive analysis on a chosen topic, then assemble a full strategy.</p></div></li>
+      <li class="rv"><svg class="tile" data-seed="37"></svg>
+        <div><p class="tag">Infrastructure</p><h3>An operating manual every agent reads first</h3><p class="when">Written for the weakest model that will use it</p></div>
+        <div><p class="v">One manual for every coding agent on my machine, whichever model is running. Each rule carries <b>a number, a Never, or a command that checks it</b>. Adjectives are not standards.</p><p class="v">After every non-trivial problem the agent writes a learning note for the next one.</p></div></li>
+      <li class="rv"><svg class="tile" data-seed="41"></svg>
+        <div><p class="tag">Daily</p><h3>A research desk where the writer never grades itself</h3><p class="when">Runs every morning at 6</p></div>
+        <div><p class="v">Agents read where supply chain meets AI. One drafts. A different one, with a clean context, checks the draft against the sources. <b>A lint script holds the veto.</b></p><p class="v">When maker and checker disagree twice, it stops and waits for me.</p></div></li>
+      <li class="rv"><svg class="tile" data-seed="58"></svg>
+        <div><p class="tag">For my son</p><h3>A learning town for a four-year-old</h3><p class="when">Math, reading, focus games</p></div>
+        <div><p class="v">House rules I enforce on every lesson: <b>teach before testing, one right answer, pictures a four-year-old can read</b>, no finish line. I audited all 91 lessons against them and pulled 24.</p></div></li>
+      <li class="rv"><svg class="tile" data-seed="64"></svg>
+        <div><p class="tag">For the house</p><h3>Guardrails an agent can tighten and never loosen</h3><p class="when">Personal risk system</p></div>
+        <div><p class="v">A screening and risk system for my own account. Any model may make a risk limit stricter. <b>None may relax one without asking me first.</b> It is the cleanest permission rule I have written.</p></div></li>
+      <li class="rv"><svg class="tile" data-seed="79"></svg>
+        <div><p class="tag">Small things</p><h3>Two hours, twenty minutes</h3><p class="when">Built because I could</p></div>
+        <div><p class="v">A 3D Christmas tree made of particles that gather when you close your fist, in two hours. A timer for my son, in twenty minutes. A kitchen assistant that reads receipts and texts me when to thaw the fish.</p></div></li>
+      <li class="rv"><svg class="tile" data-seed="92"></svg>
+        <div><p class="tag">This site</p><h3>One file, no libraries, no image files</h3><p class="when">Designed and coded by Claude</p></div>
+        <div><p class="v">I gave the direction, the facts and the rules: no invented numbers, nothing confidential, say plainly what the AI did. The line drawing on the cover is a few hundred coordinates typed by a model.</p></div></li>
+    </ul>
+
+    <footer class="next"><a class="big" href="#takes"><small>next</small>Takes <span class="ar">→</span></a><a class="back lnk" href="#">back to the line</a></footer>
+  </div></article>
+
+  <!-- ───── iv · TAKES ───── -->
+  <article class="chap" id="ch-takes"><div class="wrap">
+    <header class="ch-head">
+      <div><p class="num">iv</p><h2>Takes</h2>
+        <p class="dek">The questions I ask before an agent touches operations that move real inventory and real money. Each one comes from a stop on the chain.</p></div>
+      <div class="art" data-g="3"></div>
+    </header>
+
+    <ol class="takes" style="padding-top:clamp(1rem,3vh,2rem)">
+      <li class="rv"><span class="q-n">1</span><div><h3>Is the agent reading on-hand, or allocatable?</h3><p class="at">Plan &amp; buy</p></div><p class="a">On-hand counts the units in the building. A transfer needs allocatable: what is left after everything already promised. An agent that reads the wrong one is confidently wrong.</p></li>
+      <li class="rv"><span class="q-n">2</span><div><h3>Where is the undo line?</h3><p class="at">Plan &amp; buy</p></div><p class="a">When an agent negotiates with a supplier, the line sits at the first message the supplier can accept as written. It does not sit at the purchase order.</p></li>
+      <li class="rv"><span class="q-n">3</span><div><h3>If the job is interrupted, does it know where it was?</h3><p class="at">Inbound &amp; warehouse</p></div><p class="a">Stale context, an action that fires twice, a task nobody can prove finished. On a warehouse floor those are plumbing failures. The harness matters more than the model.</p></li>
+      <li class="rv"><span class="q-n">4</span><div><h3>What does it do when it can’t see the carrier cut-off?</h3><p class="at">Storefront &amp; promise</p></div><p class="a">It doesn’t fail loudly. It pads. Missing context shows up as a slower date, never as an error.</p></li>
+      <li class="rv"><span class="q-n">5</span><div><h3>Is safety a gate before the ranking, or a weight inside it?</h3><p class="at">Allocate &amp; route</p></div><p class="a">An agent can rank fit. It cannot define ordinary care. Whatever must never be traded away goes in front of the ranking.</p></li>
+      <li class="rv"><span class="q-n">6</span><div><h3>Detect, explain, recommend. Then who decides?</h3><p class="at">Robotic pick</p></div><p class="a">I design monitoring agents to do the first three. The fourth belongs to a person with a name.</p></li>
+      <li class="rv"><span class="q-n">7</span><div><h3>Will it get the same shipment right eight times in a row?</h3><p class="at">Transportation</p></div><p class="a">A 90% agent does that about 43% of the time. For exception work I grade consistency and the trajectory. One good answer proves little.</p></li>
+      <li class="rv"><span class="q-n">8</span><div><h3>Is that log a receipt, or a control?</h3><p class="at">Last mile</p></div><p class="a">A record written after the action proves it happened. A control can say no before it does.</p></li>
+      <li class="rv"><span class="q-n">9</span><div><h3>When the order is disputed, what can the merchant show?</h3><p class="at">Returns &amp; marketplace</p></div><p class="a">With an agent in the checkout, a dispute turns on a record of what the shopper actually authorized.</p></li>
+    </ol>
+
+    <section class="sec" style="border-top:1px solid var(--hair)">
+      <p class="kicker rv">Four rules I keep</p>
+      <ol class="rules rv">
+        <li><i>R1</i>A guardrail that carries an improvement target is a goal in disguise.</li>
+        <li><i>R2</i>Calling an API is not owning it.</li>
+        <li><i>R3</i>“Reviewed with” is not “aligned with.”</li>
+        <li><i>R4</i>Pre-register the gates, then publish the case that failed.</li>
+      </ol>
+    </section>
+    <section class="sec">
+      <blockquote class="quote rv">“When execution becomes easier, idea quality matters more. Bad ideas ship faster now, but so do great ones.”</blockquote>
+      <p class="note rv">from a post of mine on LinkedIn</p>
+    </section>
+
+    <footer class="next"><a class="big" href="#journey"><small>next</small>Journey <span class="ar">→</span></a><a class="back lnk" href="#">back to the line</a></footer>
+  </div></article>
+
+  <!-- ───── v · JOURNEY ───── -->
+  <article class="chap" id="ch-journey"><div class="wrap">
+    <header class="ch-head">
+      <div><p class="num">v</p><h2>Journey</h2>
+        <p class="dek">A warehouse floor in Los Angeles, a retail network out of Seattle, a company of my own, and a kitchen table in Arkansas.</p></div>
+      <div class="art" data-g="4"></div>
+    </header>
+
+    <div class="places rv">
+      <div><b>Chengdu</b><span>home, then Jilin University</span></div>
+      <div><b>Los Angeles</b><span>2012 · USC, then Yamibuy</span></div>
+      <div><b>Seattle</b><span>2018 · Nordstrom</span></div>
+      <div><b>Bentonville</b><span>now</span></div>
+    </div>
+
+    <section class="sec">
+      <p class="kicker rv">The record</p>
+      <ol class="rec">
+        <li class="rv"><span class="y">2024 – now</span><div><h3>Manager, Product Management</h3><p class="o">Nordstrom · Transportation &amp; Fulfillment Optimization</p></div><p class="v">Lead three senior PMs on the enterprise fulfillment and transportation portfolio. Built a 0 → 1 AI Supply Chain Strategy Agent that my leadership and I use.</p></li>
+        <li class="rv"><span class="y">2025 – 2026</span><div><h3>Co-founder</h3><p class="o">WorkFX AI · side company, remote</p></div><p class="v">Led product from inception. A multi-agent platform with thousands of active users in its first three months.</p></li>
+        <li class="rv"><span class="y">2023 – 2024</span><div><h3>Product Manager Lead</h3><p class="o">Nordstrom · Transportation &amp; Marketplace</p></div><p class="v">Outbound transportation platform across 400+ locations. Marketplace Promise &amp; Returns from zero.</p></li>
+        <li class="rv"><span class="y">2021 – 2023</span><div><h3>Senior Product Manager</h3><p class="o">Nordstrom · Fulfillment Service</p></div><p class="v">Next-generation distributed order management with intelligent order allocation, across 11 functions.</p></li>
+        <li class="rv"><span class="y">2018 – 2021</span><div><h3>Technical Program Manager, then Technical Product Manager</h3><p class="o">Nordstrom · Warehouse Automation, Fulfillment Service</p></div><p class="v">The company’s first robotic fulfillment center, then ML order routing across the network.</p></li>
+        <li class="rv"><span class="y">2014 – 2018</span><div><h3>Manager, Product &amp; Logistics</h3><p class="o">Yamibuy · founding product team</p></div><p class="v">Built the warehouse management system, the purchase-order system and the replenishment algorithm. Grew the PM team from 1 to 10 and fulfillment 10×.</p></li>
+      </ol>
+    </section>
+
+    <section class="sec">
+      <div class="two">
+        <div class="rv"><p class="kicker" style="margin-bottom:1rem">Education</p>
+          <ul class="plain"><li><b>M.S. Industrial &amp; Systems Engineering</b>, University of Southern California. Certificate in Optimization &amp; Supply Chain Management.</li><li><b>B.S. Engineering Management</b>, Jilin University.</li><li>PMP · Six Sigma Black Belt · Lean · Kaizen · Agile</li></ul></div>
+        <div class="rv"><p class="kicker" style="margin-bottom:1rem">Off the clock</p>
+          <ul class="plain"><li>Mother of a four-year-old who would like every book to be about vehicles.</li><li>Hiker, particular about waterproof boots.</li><li>Beginner dancer. Starting from zero on purpose.</li></ul></div>
+      </div>
+    </section>
+
+    <footer class="next"><a class="big" href="#hello"><small>next</small>Hello <span class="ar">→</span></a><a class="back lnk" href="#">back to the line</a></footer>
+  </div></article>
+
+  <!-- ───── vi · HELLO ───── -->
+  <article class="chap" id="ch-hello"><div class="wrap">
+    <header class="ch-head">
+      <div><p class="num">vi</p><h2>Hello</h2>
+        <p class="dek">The line ends at a doorstep. This one is mine.</p></div>
+      <div class="art" data-g="5"></div>
+    </header>
+
+    <div class="hi">
+      <div class="rv">
+        <p class="say">If you’re putting agents into operations that move real inventory and real money, I’d like to compare notes.</p>
+        <div class="cta">
+          <a class="btn p" href="https://www.linkedin.com/in/zhuoyangusc/" target="_blank" rel="noopener">LinkedIn <span class="ar">↗</span></a>
+          <a class="btn" id="mail" href="#" hidden>Email <span class="ar">↗</span></a>
+          <a class="btn" href="#work">See the work <span class="ar">↗</span></a>
+        </div>
+        <p class="note" style="margin-top:1.6rem">On LinkedIn I’m listed as Zhuo Yang. Sarah is what everyone calls me.</p>
+      </div>
+      <figure class="portrait rv" id="portrait">
+        <span class="mono" aria-hidden="true">S<i></i></span>
+        <figcaption class="note">portrait to come</figcaption>
+      </figure>
+    </div>
+
+    <div class="colo rv">
+      <span class="kicker">Colophon</span>
+      <p>Designed and coded by Claude from Sarah’s direction, facts and rules. Set in Fraunces and Instrument Sans. The cover is one continuous line of hand-typed coordinates, passed through a noise filter so it reads as ink. No libraries, no image files, no tracking.</p>
+    </div>
+    <p class="foot"><span>Sarah (Zhuo) Yang · Bentonville, Arkansas · Seattle</span><span>© <span id="yr">2026</span></span></p>
+  </div></article>
+  </main>
+</div>
+
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<script>
+/* ═════════ config ═════════ */
+const CONTACT={email:''};           // put an address here to show the Email button
+const CHAPS=['work','agents','builds','takes','journey','hello'];
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
+$('#yr').textContent=new Date().getFullYear();
+if(CONTACT.email){const m=$('#mail');m.hidden=false;m.href='mailto:'+CONTACT.email}
+
+/* ═════════ the line: six objects, one stroke ═════════
+   Coordinates are authored per glyph with the ground at y=0 and up as negative.
+   spine = the continuous stroke (starts and ends on the ground); det = small extra strokes. */
+const circ=(x,y,r)=>{const k=r*.5523;return `M${x},${y+r} C${x-k},${y+r} ${x-r},${y+k} ${x-r},${y} C${x-r},${y-k} ${x-k},${y-r} ${x},${y-r} C${x+k},${y-r} ${x+r},${y-k} ${x+r},${y} C${x+r},${y+k} ${x+k},${y+r} ${x},${y+r}`};
+const loop=(x,r)=>`L${x},0 C${x-r*.5523},0 ${x-r},${-r+r*.5523} ${x-r},${-r} C${x-r},${-r-r*.5523} ${x-r*.5523},${-2*r} ${x},${-2*r} C${x+r*.5523},${-2*r} ${x+r},${-r-r*.5523} ${x+r},${-r} C${x+r},${-r+r*.5523} ${x+r*.5523},0 ${x},0`;
+const G=[
+ {cx:104, // warehouse
+  spine:'L58,0 L58,-22 L62,-22 L62,-38 L80,-38 L80,-22 L84,-22 L84,0 L112,0 L112,-44 L152,-44 L152,0 L174,0 L174,-62 L185,-57 L104,-95 L23,-57 L34,-62 L34,0 L192,0',
+  det:['M112,-30 L152,-30','M112,-16 L152,-16','M93,-73 L115,-73 L115,-64 L93,-64 L93,-73']},
+ {cx:104, // robot arm
+  spine:'L64,0 L72,-14 L94,-14 L73,-65 C65,-70 66,-83 77,-85 L131,-115 C141,-120 150,-112 146,-102 L147,-92 L155,-92 L155,-73 L149,-73 L149,-86 L133,-86 L133,-73 L127,-73 L127,-92 L136,-92 L137,-99 L91,-71 L108,-14 L128,-14 L136,0',
+  det:[circ(81,-75,3.4),circ(139,-106,2.8),'M64,0 L136,0','M136,-83 L146,-83 L146,-73 L136,-73 L136,-83']},
+ {cx:100, // blocks
+  spine:'L56,0 L56,-42 L79,-42 L79,-82 L100,-107 L121,-82 L121,-42 L144,-42 L144,0',
+  det:['M56,0 L144,0','M79,-42 L121,-42','M100,-42 L100,0','M79,-82 L121,-82','M69,-11 L78,-32 L87,-11 M73,-19 L83,-19','M122,-32 L122,-11 M116,-32 L128,-32 M116,-11 L128,-11',circ(100,-62,6)]},
+ {cx:108, // signpost
+  spine:'L104,0 L104,-30 L70,-30 L56,-43 L70,-56 L104,-56 L104,-106 L112,-106 L112,-99 L150,-99 L164,-86 L150,-73 L112,-73 L112,0',
+  det:['M75,-43 L96,-43','M120,-86 L143,-86','M92,0 L95,-8 M99,0 L99,-10 M118,0 L121,-7']},
+ {cx:112, // truck
+  spine:loop(66,12)+' '+loop(152,12)+' L198,0',
+  det:['M38,-24 L38,-92 L126,-92 L126,-24','M38,-24 L51,-24 M81,-24 L137,-24 M167,-24 L190,-24','M126,-70 L156,-70 L175,-47 L190,-43 L190,-24','M134,-63 L153,-63 L166,-48 L134,-48 L134,-63',circ(66,-12,3),circ(152,-12,3),'M16,-54 L30,-54 M8,-68 L30,-68 M20,-82 L30,-82']},
+ {cx:104, // house + mailbox
+  spine:'L66,0 L66,-36 L88,-36 L88,0 L128,0 L128,-56 L137,-48 L84,-99 L62,-78 L62,-95 L52,-95 L52,-68 L31,-48 L40,-56 L40,0 L150,0 L150,-38 L138,-38 L138,-52 C138,-58 142,-62 148,-62 L174,-62 L174,-38 L156,-38 L156,0',
+  det:[circ(83,-18,1.5),'M100,-43 L117,-43 L117,-26 L100,-26 L100,-43 M108.5,-43 L108.5,-26 M100,-34.5 L117,-34.5','M165,-62 L165,-77 L176,-73 L165,-69','M57,-100 C53,-106 61,-110 57,-117']}
+];
+const K=1.22, SLOT=220, LEFT=60, BASE=170, VW=1440;
+// place authored coordinates: scale about the glyph centre, move to slot centre ox, put ground at y=base
+const place=(d,cx,ox,base,k=K)=>d.replace(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g,(m,x,y)=>`${(ox+(x-cx)*k).toFixed(1)},${(base+y*k).toFixed(1)}`);
+
+function buildLine(){
+  const svg=$('#line'); svg.innerHTML='';
+  const inked=el('g',{filter:'url(#ink)'},svg);
+  let d=`M-10,${BASE}`; const starts=[];
+  G.forEach((g,i)=>{const ox=LEFT+i*SLOT+SLOT/2; d+=' '+place(g.spine,g.cx,ox,BASE)});
+  d+=` L${VW+10},${BASE}`;
+  const spine=el('path',{class:'spine',d},inked);
+  const stops=G.map((g,i)=>{
+    const ox=LEFT+i*SLOT+SLOT/2, grp=el('g',{class:'stop'},inked);
+    const first=g.spine.match(/L(-?[\d.]+),(-?[\d.]+)/);
+    const sd=place(g.spine,g.cx,ox,BASE).replace(/^L/,'M');
+    el('path',{class:'ov',d:sd,pathLength:1},grp);
+    const det=el('g',{class:'det'},grp);
+    g.det.forEach(p=>el('path',{d:place(p,g.cx,ox,BASE)},det));
+    return {grp,det,ox};
+  });
+  const halo=el('circle',{class:'halo'},svg), dot=el('circle',{class:'dot'},svg);
+  stops.forEach((s,i)=>{const r=el('rect',{class:'hit',x:LEFT+i*SLOT,y:0,width:SLOT,height:190},svg); r.dataset.i=i});
+  return {svg,spine,stops,dot,halo};
+}
+const line=buildLine();
+const L=line.spine.getTotalLength();
+line.spine.style.strokeDasharray=L; line.spine.style.strokeDashoffset=L;
+// where along the stroke each stop begins / ends (found by walking the path once)
+const marks=(()=>{const m=G.map(()=>({a:0,b:L}));let i=0;
+  for(let s=0;s<=L;s+=4){const x=line.spine.getPointAtLength(s).x, k=Math.min(5,Math.max(0,Math.floor((x-LEFT)/SLOT)));
+    if(x>=LEFT+k*SLOT&&!m[k].seen){m[k].seen=1;m[k].a=s} m[k].b=s}
+  return m})();
+function sizeLine(){const w=line.svg.getBoundingClientRect().width||VW, u=VW/w;
+  line.svg.style.setProperty('--u',u);
+  $$('path',line.svg).forEach(p=>p.style.strokeWidth=(1.5*u).toFixed(2));
+  line.dot.setAttribute('r',(5.2*u).toFixed(2)); line.halo.setAttribute('r',(11*u).toFixed(2));}
+sizeLine(); addEventListener('resize',sizeLine);
+
+/* the dot: draws the line once, then keeps travelling it */
+const stopLinks=$$('#stops a');
+let S=0, drawn=0, hot=-1, t0=null, last=0;
+const INTRO=4200, DELAY=650, SPEED=58;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function setDrawn(s){drawn=Math.max(drawn,s); line.spine.style.strokeDashoffset=Math.max(0,L-drawn);
+  marks.forEach((m,i)=>{ if(drawn>m.a+ (m.b-m.a)*.45){line.stops[i].det.classList.add('on'); stopLinks[i].classList.add('on')} });}
+function frame(now){
+  if(t0===null){t0=now;last=now}
+  const dt=Math.min(60,now-last); last=now;
+  const t=now-t0-DELAY;
+  if(drawn<L){ if(t>0){S=ease(Math.min(1,t/INTRO))*L; setDrawn(S)} }
+  else if(hot>=0){const m=marks[hot], target=m.a+(m.b-m.a)*.5; S+=(target-S)*(1-Math.exp(-dt*.006))}
+  else {S+=SPEED*dt/1000; if(S>L)S=0}
+  const p=line.spine.getPointAtLength(Math.max(0,Math.min(L,S)));
+  line.dot.setAttribute('cx',p.x);line.dot.setAttribute('cy',p.y);line.halo.setAttribute('cx',p.x);line.halo.setAttribute('cy',p.y);
+  line.dot.style.display=line.halo.style.display=(t>0||drawn>=L)?'':'none';
+  if(!document.getElementById('cover').hidden) requestAnimationFrame(frame); else running=false;
+}
+let running=false;
+function runLine(){ if(running)return; running=true; last=performance.now(); requestAnimationFrame(frame) }
+function finishIntro(){ setDrawn(L); if(t0===null)t0=performance.now()-DELAY-INTRO }
+function setHot(i){ hot=i; line.stops.forEach((s,k)=>s.grp.classList.toggle('hot',k===i)); stopLinks.forEach((a,k)=>a.classList.toggle('hot',k===i)); if(i>=0&&drawn<L)finishIntro() }
+$$('.hit',line.svg).forEach(r=>{
+  r.addEventListener('pointerenter',()=>setHot(+r.dataset.i));
+  r.addEventListener('pointerleave',()=>setHot(-1));
+  r.addEventListener('click',e=>open(CHAPS[+r.dataset.i],e.clientX,e.clientY));
+});
+stopLinks.forEach((a,i)=>{
+  a.addEventListener('pointerenter',()=>setHot(i)); a.addEventListener('pointerleave',()=>setHot(-1));
+  a.addEventListener('focus',()=>setHot(i)); a.addEventListener('blur',()=>setHot(-1));
+});
+
+/* standalone glyphs: phone cover list and chapter headers */
+function glyph(i,big){
+  const g=G[i], k=big?1.5:1.25, W=big?330:250, base=big?178:150, H=base+14;
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,class:'g','aria-hidden':'true'}), inked=el('g',{filter:'url(#ink)','stroke-width':big?1.5:2.1},svg);
+  const sp='M4,'+base+' '+place(g.spine,g.cx,W/2,base,k)+` L${W-4},${base}`;
+  el('path',{class:'sp',d:sp,pathLength:1},inked);
+  g.det.forEach(p=>el('path',{class:'dt',d:place(p,g.cx,W/2,base,k)},inked));
+  if(big){const tmp=el('path',{d:sp}); const pt=(()=>{document.body.appendChild(svgTmp);svgTmp.appendChild(tmp);const l=tmp.getTotalLength(),p=tmp.getPointAtLength(l*.5);svgTmp.removeChild(tmp);return p})(); el('circle',{class:'gd',cx:pt.x,cy:pt.y,r:5.5},svg)}
+  return svg;
+}
+const svgTmp=el('svg',{width:0,height:0,style:'position:absolute'}); document.body.appendChild(svgTmp);
+$$('#stops .mini').forEach((m,i)=>m.appendChild(glyph(i,false)));
+$$('.art').forEach(a=>a.appendChild(glyph(+a.dataset.g,true)));
+
+/* ═════════ the name: variable weight follows the cursor ═════════ */
+(function(){
+  const h=$('#name'), words=h.textContent.trim().split(' '); h.textContent=''; let i=0; const chars=[];
+  words.forEach((w,wi)=>{ const wd=document.createElement('span'); wd.className='wd'; wd.setAttribute('aria-hidden','true');
+    [...w].forEach(c=>{const s=document.createElement('span'); s.className='ch'; s.textContent=c; s.style.setProperty('--i',i++); wd.appendChild(s); chars.push(s)});
+    h.appendChild(wd);
+    if(wi<words.length-1){const sp=document.createElement('span');sp.className='sp';h.appendChild(sp)}
+    else{const pt=document.createElement('span');pt.className='pt';pt.setAttribute('aria-hidden','true');h.appendChild(pt)} });
+  if(REDUCE||!matchMedia('(hover:hover)').matches) return;
+  let raf=0, mx=0, my=0, live=false;
+  const upd=()=>{raf=0; chars.forEach(c=>{const r=c.getBoundingClientRect(), dx=mx-(r.left+r.width/2), dy=my-(r.top+r.height/2), d=Math.hypot(dx,dy*1.4), f=live?Math.max(0,1-d/(r.height*1.35)):0;
+    c.style.setProperty('--w',Math.round(420+f*f*380)); c.style.setProperty('--s',Math.round(70+f*30))})};
+  const hero=$('.hero');
+  hero.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;live=true;if(!raf)raf=requestAnimationFrame(upd)});
+  hero.addEventListener('pointerleave',()=>{live=false;if(!raf)raf=requestAnimationFrame(upd)});
+})();
+
+/* ═════════ small generated pieces ═════════ */
+// 28 held-out corrections, one caught
+(function(){const b=$('#dots28');for(let i=0;i<28;i++){const d=document.createElement('i');d.style.setProperty('--i',i);if(i===19)d.className='hit';b.appendChild(d)}})();
+// 57 ledger rows: 15 enforced, 18 upgrading, 24 text only
+(function(){const b=$('#sq57');for(let i=0;i<57;i++){const d=document.createElement('i');d.className=i<15?'a':i<33?'b':'';b.appendChild(d)}})();
+// geometric tiles for the builds list (seeded, so each project keeps its own)
+(function(){
+  const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const INK='#1A1F1B',EM='#0E5B45',BR='#B4883A',P3='#DDD3BF',PA='#F5F0E6';
+  $$('.tile').forEach(svg=>{
+    const r=rnd(+svg.dataset.seed*7919), pick=a=>a[Math.floor(r()*a.length)], C=40; svg.setAttribute('viewBox','0 0 120 120'); svg.setAttribute('aria-hidden','true');
+    let n=0;
+    for(let y=0;y<3;y++)for(let x=0;x<3;x++){
+      const g=el('g',{class:'c',style:`--d:${n++}`},svg), ox=x*C, oy=y*C, col=pick([INK,INK,EM,EM,BR]), t=Math.floor(r()*9);
+      el('rect',{x:ox,y:oy,width:C,height:C,fill:pick([PA,PA,P3,'#EDE6D8'])},g);
+      const rot=Math.floor(r()*4)*90, gg=el('g',{transform:`rotate(${rot} ${ox+C/2} ${oy+C/2})`},g);
+      if(t===0||t===1) el('path',{d:`M${ox},${oy} h${C} a${C},${C} 0 0 1 ${-C},${C} z`,fill:col},gg);
+      else if(t===2) el('circle',{cx:ox+C/2,cy:oy+C/2,r:C*.34,fill:col},gg);
+      else if(t===3) el('path',{d:`M${ox},${oy+C/2} a${C/2},${C/2} 0 0 1 ${C},0 z`,fill:col},gg);
+      else if(t===4) for(let k=0;k<4;k++) el('rect',{x:ox,y:oy+4+k*10,width:C,height:4,fill:col},gg);
+      else if(t===5) for(let a=0;a<2;a++)for(let b=0;b<2;b++) el('circle',{cx:ox+11+a*18,cy:oy+11+b*18,r:4.2,fill:col},gg);
+      else if(t===6) el('path',{d:`M${ox},${oy} h${C} l${-C},${C} z`,fill:col},gg);
+      else if(t===7){el('circle',{cx:ox+C/2,cy:oy+C/2,r:C*.4,fill:col},gg);el('circle',{cx:ox+C/2,cy:oy+C/2,r:C*.17,fill:PA},gg)}
+      else el('rect',{x:ox,y:oy,width:C,height:C,fill:col},gg);
+    }
+  });
+})();
+
+/* ═════════ reveal, count-up, work rail ═════════ */
+const fmt=(v,f)=>f?v.toFixed(f):Math.round(v).toString();
+function count(e){ if(e._c)return; e._c=1; const to=+e.dataset.n, f=+(e.dataset.f||0); if(REDUCE){e.textContent=fmt(to,f);return}
+  const t0=performance.now(), D=1300; const step=n=>{const t=Math.min(1,(n-t0)/D), v=to*(1-Math.pow(1-t,4)); e.textContent=fmt(v,f); if(t<1)requestAnimationFrame(step)}; e.textContent=fmt(0,f); requestAnimationFrame(step) }
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting)return; e.target.classList.add('in'); $$('[data-n]',e.target).forEach(count); if(e.target.dataset.n)count(e.target); io.unobserve(e.target)}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+$$('.rv').forEach(e=>io.observe(e));
+// stagger siblings a little
+$$('.builds,.takes,.rec').forEach(l=>[...l.children].forEach((c,i)=>c.style.setProperty('--k',Math.min(i,3))));
+
+const rail=$('#rail'), railLinks=$$('#rail a'), rd=$('.rd',rail);
+const setRail=i=>{railLinks.forEach((a,k)=>a.classList.toggle('cur',k===i)); const a=railLinks[i]; rd.style.transform=`translateY(${a.offsetTop}px)`};
+const rio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting) setRail(+e.target.id.slice(1)-1) }),{rootMargin:'-30% 0px -60% 0px'});
+$$('.stop-b').forEach(s=>rio.observe(s));
+railLinks.forEach(a=>a.addEventListener('click',e=>{e.preventDefault(); $(a.getAttribute('href')).scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'})}));
+
+/* ═════════ router + wipe ═════════ */
+const cover=$('#cover'), book=$('#book'), wipe=$('#wipe'), tabs=$$('#tabs a'), ind=$('#tabs .ind');
+let current=null, busy=false;
+function placeInd(){const a=tabs[CHAPS.indexOf(current)]; if(a) ind.style.transform=`translateX(${a.offsetLeft+a.offsetWidth/2}px)`}
+function show(id){
+  current=id;
+  if(!id){ book.hidden=true; cover.hidden=false; document.title='Sarah Yang · AI product, supply chain, agents'; sizeLine(); runLine(); scrollTo(0,0); return }
+  cover.hidden=true; book.hidden=false; book.dataset.ch=id;
+  $$('.chap').forEach(c=>c.classList.toggle('is',c.id==='ch-'+id));
+  tabs.forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.title=id[0].toUpperCase()+id.slice(1)+' · Sarah Yang';
+  scrollTo(0,0); placeInd(); if(id==='work')setRail(0);
+  const a=tabs[CHAPS.indexOf(id)]; a&&a.scrollIntoView&&a.scrollIntoView({block:'nearest',inline:'center'});
+}
+function open(id,x,y){
+  if(busy||id===current) return;
+  const target='#'+(id||''), fromCover=!current, toCover=!id;
+  const commit=()=>{ if(location.hash!==target) history.pushState(null,'',id?target:location.pathname+location.search); show(id) };
+  if(REDUCE||(!fromCover&&!toCover)){ commit(); return }
+  busy=true;
+  x=x??innerWidth/2; y=y??innerHeight/2;
+  const R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+40;
+  wipe.style.background=toCover?'#F5F0E6':(id==='agents'?'#0B3B2E':'#0E5B45');
+  wipe.style.visibility='visible'; wipe.style.opacity=1;
+  const a=wipe.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${R}px at ${x}px ${y}px)`}],{duration:620,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'});
+  let done=false;
+  const after=()=>{ if(done)return; done=true; commit();
+    const b=wipe.animate([{opacity:1},{opacity:0}],{duration:(id==='agents'||toCover)?380:520,easing:'ease-out',fill:'forwards'});
+    const end=()=>{wipe.style.visibility='hidden'; a.cancel(); b.cancel(); busy=false};
+    b.finished.then(end,end); setTimeout(end,900) };
+  a.finished.then(after,after); setTimeout(after,760);
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a) return;
+  const h=a.getAttribute('href').slice(1);
+  if(h&&!CHAPS.includes(h)) return;            // in-page anchors (work rail) handle themselves
+  e.preventDefault(); open(h||null,e.clientX||undefined,e.clientY||undefined);
+});
+addEventListener('popstate',()=>{const h=location.hash.slice(1); show(CHAPS.includes(h)?h:null)});
+addEventListener('resize',placeInd);
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||/input|textarea/i.test(e.target.tagName)) return;
+  const i=CHAPS.indexOf(current);
+  if(/^[1-6]$/.test(e.key)) open(CHAPS[+e.key-1]);
+  else if(e.key==='Escape'&&current) open(null);
+  else if(e.key==='ArrowRight'&&current&&i<5) open(CHAPS[i+1]);
+  else if(e.key==='ArrowLeft'&&current&&i>0) open(CHAPS[i-1]);
+});
+
+/* clock in the corner */
+(function(){const c=$('#clock'); const tick=()=>{try{c.textContent='· '+new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'}).format(new Date())+' CT'}catch(e){}}; tick(); setInterval(tick,30000)})();
+
+/* boot */
+(function(){
+  const h=location.hash.slice(1);
+  if(REDUCE){ finishIntro(); }
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  if(CHAPS.includes(h)){ finishIntro(); document.documentElement.classList.add('go'); show(h); [0,60,250].forEach(t=>setTimeout(()=>scrollTo(0,0),t)) }
+  else { setTimeout(()=>document.documentElement.classList.add('go'),40); runLine() }
+  // if frames never arrive (background tab), the page still ends up complete
+  setTimeout(()=>{ if(drawn<L&&t0===null) finishIntro() },9000);
+  document.fonts&&document.fonts.ready.then(()=>{placeInd()});
+})();
+</script>
+</body>
+</html>
