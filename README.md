@@ -8,7 +8,7 @@ Sarah Yang 的个人网站源码（域名 heysarahyang.com，尚未部署）。�
 
 ## 在另一台电脑上用
 ```bash
-git clone https://github.com/SarahHappyDaily/heysarahyang.git
+git clone https://github.com/SarahHappyDaily/heysarahyang.git   # 公开仓库，不用登录也能下载
 cd heysarahyang
 python3 -m http.server 8797
 ```
@@ -23,4 +23,4 @@ git add -A && git commit -m "说明改了什么" && git push
 ## 注意
 - `v6/tools/shot.cjs` 截图脚本里的 playwright 路径写的是原 Mac 的路径，别的电脑要改成本机装的 playwright
 - 改内容前对照 career facts 的禁用清单：不放内部细节、内部影片截图、同事名
-- `media/fc-*.jpg` 施工照片公开上线前要确认
+- `media/fc-*.jpg` 施工照片 Sarah 2026-12-05 已确认可公开
